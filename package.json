@@ -1,0 +1,14 @@
+{
+  "name": "online-shopping",
+  "version": "1.0.0",
+  "description": "SE201 Web Technologies jamoaviy loyihasi: onlayn do'kon",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
