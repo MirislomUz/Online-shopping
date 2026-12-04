@@ -10,7 +10,7 @@ SE201 Web Technologies jamoaviy loyihasi. Xaridor mahsulotlarni ko'radi, savatch
 | Mamatsoilov Mirislom | (username) | Team lead |
 | (ism) | (username) | Backend |
 | (ism) | (username) | Ma'lumotlar bazasi |
-| (ism) | (username) | Frontend |
+| Nasriddinov Sardorbek | sardorbek2611 | Frontend |
  
 ## MVP
 - Ro'yxatdan o'tish va kirish (customer, admin)
