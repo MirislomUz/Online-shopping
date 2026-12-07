@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirish / Ro'yxatdan o'tish — Online Shop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">OnlineShop</a>
+    <div class="nav-links">
+      <a href="index.html">Mahsulotlar</a>
+    </div>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tab-login">Kirish</button>
+      <button type="button" class="auth-tab" id="tab-register">Ro'yxatdan o'tish</button>
+    </div>
+
+    <div id="auth-message" class="alert"></div>
+
+    <!-- Login Form -->
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-email">Email manzil</label>
+        <input type="email" id="login-email" placeholder="customer@shop.uz" required />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Parol</label>
+        <input type="password" id="login-password" placeholder="••••••••" required />
+      </div>
+      <button type="submit" class="btn btn-full">Tizimga kirish</button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="register-form" style="display: none;">
+      <div class="form-group">
+        <label for="reg-name">Ism va familiya</label>
+        <input type="text" id="reg-name" placeholder="Ali Valiyev" required />
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email manzil</label>
+        <input type="email" id="reg-email" placeholder="ali@mail.uz" required />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Parol</label>
+        <input type="password" id="reg-password" placeholder="Kamida 6 ta belgi" minlength="6" required />
+      </div>
+      <button type="submit" class="btn btn-full">Ro'yxatdan o'tish</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -50,4 +50,5 @@ Kod qo'shilgach to'ldiriladi.
 | Sana | Kim | Nima so'raldi | Nima o'zgartirildi |
 |---|---|---|---|
 | 03.12 | Mirislom | MVP, DB va API rejasi | (jamoa o'zgarishlari) |
+| 07.12 | Mahmud (Mahmud-006) | Login va mahsulotlar sahifalari (#7) | `public/login.html`, `public/index.html`, `public/styles.css` va `public/app.js` orqali autentifikatsiya va katalog sahifalari yaratildi |
  
