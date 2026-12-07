@@ -50,4 +50,5 @@ Kod qo'shilgach to'ldiriladi.
 | Sana | Kim | Nima so'raldi | Nima o'zgartirildi |
 |---|---|---|---|
 | 03.12 | Mirislom | MVP, DB va API rejasi | (jamoa o'zgarishlari) |
+| 07.12 | Mahmud (Mahmud-006) | Savatcha API (Cart) (#5) | `src/controllers/cartController.js` va `cartRoutes.js` orqali GET, POST, PATCH, DELETE hamda ombor qoldig'i tekshiruvi yozildi |
  
