@@ -50,4 +50,5 @@ Kod qo'shilgach to'ldiriladi.
 | Sana | Kim | Nima so'raldi | Nima o'zgartirildi |
 |---|---|---|---|
 | 03.12 | Mirislom | MVP, DB va API rejasi | (jamoa o'zgarishlari) |
+| 07.12 | Mahmud (Mahmud-006) | Ma'lumotlar bazasi sxemasi va seed (#2) | `src/db/index.js` da 6 ta SQLite jadvali va `seed.js` da test ma'lumotlar yozildi |
  
