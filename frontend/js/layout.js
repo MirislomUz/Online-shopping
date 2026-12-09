@@ -1,10 +1,8 @@
-// Har bir sahifadagi umumiy qism: yuqori header va pastki navigatsiya.
-// Sahifaga <script type="module" src="js/layout.js"> qo'shilsa, o'zi chizib qo'yadi.
+// Har bir sahifadagi umumiy qism: yuqori header, tungi rejim va pastki navigatsiya.
 import { makeElement, showToast, showSavedFlash } from "./ui.js";
 import { getCartCount } from "./cart.js";
 import { getCurrentUser, logout } from "./auth.js";
 
-// Ikonkalar (SVG ichki qismi). Doimiy matn, foydalanuvchi ma'lumoti emas.
 const ICONS = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -17,10 +15,11 @@ const ICONS = {
   box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',
   trash: '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/>',
   logout: '<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
-  grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>'
+  grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
 };
 
-// Pastki menyu tablari. page — <body data-page="..."> qiymati bilan solishtiriladi
 const NAV_ITEMS = [
   { page: "home", href: "index.html", label: "Asosiy", icon: "home" },
   { page: "favorites", href: "favorites.html", label: "Saqlanganlar", icon: "heart" },
@@ -29,16 +28,21 @@ const NAV_ITEMS = [
 ];
 
 const LOCATION_TEXT = "Toshkent sh.";
+const THEME_KEY = "online_shop_theme";
 
-// Nomi bo'yicha ikonka elementi; filled = true bo'lsa ichi bo'yalgan bo'ladi
+function applySavedTheme() {
+  const saved = localStorage.getItem(THEME_KEY) || "light";
+  document.documentElement.setAttribute("data-theme", saved);
+  return saved;
+}
+
 export function createIcon(name, filled) {
   const icon = makeElement("span", filled ? "icon icon--filled" : "icon");
-  icon.setAttribute("aria-hidden", "true"); // bezak, ekran o'quvchi o'qimaydi
+  icon.setAttribute("aria-hidden", "true");
   icon.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[name] + "</svg>";
   return icon;
 }
 
-// Header chap qismi: joylashuv ikonka + "Joylashuvingiz:" + manzil
 function createLocationBlock() {
   const block = makeElement("div", "location");
   const texts = makeElement("div", "location__texts");
@@ -48,7 +52,26 @@ function createLocationBlock() {
   return block;
 }
 
-// Header o'ng qismi: qo'ng'iroqcha tugmasi (hozircha faqat xabar chiqaradi)
+function createThemeButton() {
+  const button = makeElement("button", "icon-button theme-toggle-btn");
+  button.type = "button";
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  button.setAttribute("aria-label", isDark ? "Kunduzgi rejim" : "Tungi rejim");
+  button.title = isDark ? "Kunduzgi rejim" : "Tungi rejim";
+  button.append(createIcon(isDark ? "sun" : "moon"));
+
+  button.addEventListener("click", function () {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem(THEME_KEY, next);
+    button.replaceChildren(createIcon(next === "dark" ? "sun" : "moon"));
+    button.title = next === "dark" ? "Kunduzgi rejim" : "Tungi rejim";
+  });
+
+  return button;
+}
+
 function createBellButton() {
   const button = makeElement("button", "icon-button");
   button.type = "button";
@@ -60,14 +83,12 @@ function createBellButton() {
   return button;
 }
 
-// Havola ko'rinishidagi kichik "pill" tugma (Kirish, Admin)
 function createHeaderLink(text, href) {
   const link = makeElement("a", "header-link", text);
   link.href = href;
   return link;
 }
 
-// Chiqish tugmasi (ikonka)
 function createLogoutButton() {
   const button = makeElement("button", "icon-button");
   button.type = "button";
@@ -78,7 +99,6 @@ function createLogoutButton() {
   return button;
 }
 
-// Header o'ng qismi: rolga qarab "Kirish" yoki "Admin", qo'ng'iroqcha, "Chiqish"
 function createHeaderActions() {
   const actions = makeElement("div", "header__actions");
   const user = getCurrentUser();
@@ -87,12 +107,11 @@ function createHeaderActions() {
   } else if (user.role === "admin") {
     actions.append(createHeaderLink("Admin", "admin.html"));
   }
-  actions.append(createBellButton());
+  actions.append(createThemeButton(), createBellButton());
   if (user) actions.append(createLogoutButton());
   return actions;
 }
 
-// #app-header ichini to'ldiradi
 function renderHeader() {
   const header = document.getElementById("app-header");
   if (!header) return;
@@ -101,7 +120,6 @@ function renderHeader() {
   header.replaceChildren(inner);
 }
 
-// Pastki menyudagi bitta tab (havola)
 function createNavLink(item, isActive) {
   const link = makeElement("a", "bottom-nav__link");
   link.href = item.href;
@@ -119,7 +137,6 @@ function createNavLink(item, isActive) {
   return link;
 }
 
-// #bottom-nav ichini to'ldiradi, joriy sahifa tabini aktiv qiladi
 function renderBottomNav() {
   const nav = document.getElementById("bottom-nav");
   if (!nav) return;
@@ -133,7 +150,6 @@ function renderBottomNav() {
   nav.replaceChildren(list);
 }
 
-// Savat tabidagi raqamni yangilaydi (0 bo'lsa yashiradi)
 export function updateCartBadge(count) {
   const badge = document.getElementById("cart-badge");
   if (!badge) return;
@@ -141,7 +157,6 @@ export function updateCartBadge(count) {
   badge.hidden = count === 0;
 }
 
-// Klaviatura foydalanuvchisi uchun: Tab bosilganda birinchi bo'lib "Asosiy qismga o'tish" chiqadi
 function addSkipLink() {
   if (!document.getElementById("main")) return;
   const link = makeElement("a", "skip-link", "Asosiy qismga o'tish");
@@ -149,6 +164,7 @@ function addSkipLink() {
   document.body.prepend(link);
 }
 
+applySavedTheme();
 addSkipLink();
 renderHeader();
 renderBottomNav();

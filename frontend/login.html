@@ -38,9 +38,15 @@
 
         <div class="form__field">
           <label class="form__label" for="login-password">Parol</label>
-          <input class="form__input" id="login-password" name="password" type="password"
-                 autocomplete="current-password" required
-                 aria-describedby="login-password-error">
+          <div class="password-wrap">
+            <input class="form__input" id="login-password" name="password" type="password"
+                   autocomplete="current-password" placeholder="••••••••" required
+                   aria-describedby="login-password-error">
+            <button type="button" class="password-toggle" aria-label="Parolni ko'rsatish"
+                    onclick="const i=document.getElementById('login-password'); i.type = i.type==='password' ? 'text' : 'password';">
+              👁️
+            </button>
+          </div>
           <p class="form__error" id="login-password-error"></p>
         </div>
 
