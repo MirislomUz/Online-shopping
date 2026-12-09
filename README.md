@@ -54,3 +54,5 @@ SE201 Web Technologies jamoaviy loyihasi. Xaridor mahsulotlarni ko'radi, savatch
 | 03.12 | Mirislom | MVP, DB va API rejasi | (jamoa o'zgarishlari) |
 | 06.12 | Sardorbek (sardor-end) | Categories va Products CRUD API (#4) | `categoryRoutes`, `productRoutes` va controllerlar yozildi, filter va qidiruv qo'shildi |
 | 06.12 | Sardorbek (sardor-end) | Orders API va stock validation (#6) | `orderRoutes` va `orderController` yozildi, 2 bosqichli ombor tekshiruvi va bekor qilishda qaytarish qo'shildi |
+| 07.12 | Mahmud (Mahmud-006) | Ma'lumotlar bazasi sxemasi va seed (#2) | `src/db/index.js` da 6 ta SQLite jadvali va `seed.js` da test ma'lumotlar yozildi |
+ 
