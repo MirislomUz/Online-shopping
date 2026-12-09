@@ -7,6 +7,11 @@ SE201 Web Technologies jamoaviy loyihasi. Xaridor mahsulotlarni ko'radi, savatch
 ## Jamoa
 | A'zo | GitHub | Rol |
 |---|---|---|
+| Mamatsoilov Mirislom | (mirislom) | Team lead |
+| (ism) | (username) | Backend |
+| (ism) | (username) | Ma'lumotlar bazasi |
+| Nasriddinov Sardorbek | sardorbek2611 | Frontend |
+ 
 | Mamatsoilov Mirislom | MirislomUz | Team lead |
 | Sardorbek Haytimbetov | sardor-end | Backend (#4, #6) |
 | Mahmud Do'sqobilov | Mahmud-006 | Ma'lumotlar bazasi (#2, #3, #5) |
