@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin panel — Onlayn do'kon</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+  <noscript>
+    <p class="noscript">Sayt ishlashi uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</p>
+  </noscript>
+  <header class="header" id="app-header"></header>
+
+  <main class="main container" id="main">
+    <h1 class="page-title">Admin panel</h1>
+
+    <!-- Rol tekshirilayotganda "yuklanmoqda" ko'rinadi -->
+    <div id="admin-status"></div>
+
+    <!-- Faqat admin ekani tasdiqlangach ko'rsatiladi -->
+    <div class="admin" id="admin-panel" hidden>
+      <div class="tabs" role="group" aria-label="Admin bo'limlari">
+        <button class="tabs__button" type="button" data-tab="products" aria-pressed="true">Mahsulotlar</button>
+        <button class="tabs__button" type="button" data-tab="categories" aria-pressed="false">Kategoriyalar</button>
+        <button class="tabs__button" type="button" data-tab="orders" aria-pressed="false">Buyurtmalar</button>
+      </div>
+
+      <section class="admin-section" id="section-products" aria-labelledby="products-heading">
+        <div class="page-header">
+          <h2 class="section-title" id="products-heading">Mahsulotlar</h2>
+          <button class="button" id="product-add" type="button">+ Yangi mahsulot</button>
+        </div>
+        <div id="admin-products"></div>
+      </section>
+
+      <section class="admin-section" id="section-categories" aria-labelledby="categories-heading" hidden>
+        <div class="page-header">
+          <h2 class="section-title" id="categories-heading">Kategoriyalar</h2>
+          <button class="button" id="category-add" type="button">+ Yangi kategoriya</button>
+        </div>
+        <div id="admin-categories"></div>
+      </section>
+
+      <section class="admin-section" id="section-orders" aria-labelledby="orders-heading" hidden>
+        <div class="page-header">
+          <h2 class="section-title" id="orders-heading">Buyurtmalar</h2>
+          <label class="visually-hidden" for="order-filter">Holat bo'yicha filtr</label>
+          <select class="form__input filter-select" id="order-filter">
+            <option value="">Barcha holatlar</option>
+          </select>
+        </div>
+        <div class="orders-list" id="admin-orders"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mahsulot qo'shish / tahrirlash oynasi -->
+  <dialog class="dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <form class="form" id="product-form" novalidate>
+      <div class="dialog__header">
+        <h2 class="dialog__title" id="product-dialog-title">Mahsulot</h2>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Yopish">✕</button>
+      </div>
+      <p class="form__alert" role="alert" hidden></p>
+
+      <div class="form__field">
+        <label class="form__label" for="product-name">Nomi</label>
+        <input class="form__input" id="product-name" name="name" type="text" required aria-describedby="product-name-error">
+        <p class="form__error" id="product-name-error"></p>
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="product-category_id">Kategoriya</label>
+        <select class="form__input" id="product-category_id" name="category_id" required aria-describedby="product-category_id-error"></select>
+        <p class="form__error" id="product-category_id-error"></p>
+      </div>
+
+      <div class="form__row">
+        <div class="form__field">
+          <label class="form__label" for="product-price">Narxi (so'm)</label>
+          <input class="form__input" id="product-price" name="price" type="number" min="1" step="1" inputmode="numeric" required aria-describedby="product-price-error">
+          <p class="form__error" id="product-price-error"></p>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="product-unit">Birlik</label>
+          <select class="form__input" id="product-unit" name="unit" aria-describedby="product-unit-error">
+            <option value="kg">kg</option>
+            <option value="dona">dona</option>
+            <option value="l">litr</option>
+          </select>
+          <p class="form__error" id="product-unit-error"></p>
+        </div>
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="product-stock">Omborda (qoldiq)</label>
+        <input class="form__input" id="product-stock" name="stock" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="product-stock-error">
+        <p class="form__error" id="product-stock-error"></p>
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="product-image_url">Rasm manzili (ixtiyoriy)</label>
+        <input class="form__input" id="product-image_url" name="image_url" type="text" placeholder="img/banan.png" aria-describedby="product-image_url-error">
+        <p class="form__error" id="product-image_url-error"></p>
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="product-description">Tavsif (ixtiyoriy)</label>
+        <textarea class="form__input" id="product-description" name="description" maxlength="500"></textarea>
+      </div>
+
+      <label class="form__check">
+        <input type="checkbox" name="is_active">
+        Sotuvda ko'rinsin
+      </label>
+
+      <div class="dialog__actions">
+        <button class="button button--secondary" type="button" data-close-dialog>Bekor qilish</button>
+        <button class="button" type="submit">Saqlash</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Kategoriya qo'shish / tahrirlash oynasi -->
+  <dialog class="dialog" id="category-dialog" aria-labelledby="category-dialog-title">
+    <form class="form" id="category-form" novalidate>
+      <div class="dialog__header">
+        <h2 class="dialog__title" id="category-dialog-title">Kategoriya</h2>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Yopish">✕</button>
+      </div>
+      <p class="form__alert" role="alert" hidden></p>
+
+      <div class="form__field">
+        <label class="form__label" for="category-name">Nomi</label>
+        <input class="form__input" id="category-name" name="name" type="text" required aria-describedby="category-name-error">
+        <p class="form__error" id="category-name-error"></p>
+      </div>
+
+      <div class="form__field">
+        <label class="form__label" for="category-image_url">Rasm manzili (ixtiyoriy)</label>
+        <input class="form__input" id="category-image_url" name="image_url" type="text" placeholder="img/mevalar.png" aria-describedby="category-image_url-error">
+        <p class="form__error" id="category-image_url-error"></p>
+      </div>
+
+      <div class="dialog__actions">
+        <button class="button button--secondary" type="button" data-close-dialog>Bekor qilish</button>
+        <button class="button" type="submit">Saqlash</button>
+      </div>
+    </form>
+  </dialog>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Asosiy menyu"></nav>
+
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyurtmalar — Onlayn do'kon</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+  <noscript>
+    <p class="noscript">Sayt ishlashi uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</p>
+  </noscript>
+  <header class="header" id="app-header"></header>
+
+  <main class="main container" id="main">
+    <h1 class="page-title">Buyurtmalar</h1>
+
+    <div class="orders-layout">
+      <section class="card checkout" id="checkout" aria-labelledby="checkout-title" hidden>
+        <h2 class="section-title" id="checkout-title">Buyurtma berish</h2>
+
+        <div id="checkout-items"></div>
+        <p class="checkout__total">
+          <span>Jami</span>
+          <span id="checkout-total"></span>
+        </p>
+
+        <form class="form" id="checkout-form" novalidate>
+          <p class="form__alert" role="alert" hidden></p>
+
+          <div class="form__field">
+            <label class="form__label" for="checkout-phone">Telefon raqam</label>
+            <input class="form__input" id="checkout-phone" name="phone" type="tel"
+                   autocomplete="tel" placeholder="+998 90 123 45 67" required
+                   aria-describedby="checkout-phone-error">
+            <p class="form__error" id="checkout-phone-error"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="checkout-address">Yetkazish manzili</label>
+            <input class="form__input" id="checkout-address" name="address" type="text"
+                   autocomplete="street-address" placeholder="Toshkent, Chilonzor 9-kvartal, 12-uy" required
+                   aria-describedby="checkout-address-error">
+            <p class="form__error" id="checkout-address-error"></p>
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="checkout-note">Izoh (ixtiyoriy)</label>
+            <textarea class="form__input" id="checkout-note" name="note" maxlength="200"
+                      placeholder="Masalan: eshik kodi, qulay vaqt"></textarea>
+          </div>
+
+          <button class="button button--block" type="submit">Buyurtmani tasdiqlash</button>
+        </form>
+      </section>
+
+      <section class="orders-history" aria-labelledby="history-title">
+        <h2 class="section-title" id="history-title">Buyurtmalar tarixi</h2>
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Asosiy menyu"></nav>
+
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/orders.js"></script>
+</body>
+</html>

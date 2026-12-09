@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asosiy — Onlayn do'kon</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <noscript>
+    <p class="noscript">Sayt ishlashi uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</p>
+  </noscript>
+  <header class="header" id="app-header"></header>
+
+  <main class="main container" id="main">
+    <h1 class="visually-hidden">Asosiy sahifa</h1>
+
+    <form class="search" id="search-form" role="search">
+      <label class="visually-hidden" for="search-input">Mahsulot qidirish</label>
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </span>
+      <input class="search__input" id="search-input" type="search"
+             placeholder="Mahsulot nomini qidiring..." autocomplete="off">
+    </form>
+
+    <section aria-labelledby="categories-title">
+      <h2 class="visually-hidden" id="categories-title">Kategoriyalar</h2>
+      <div class="categories" id="category-list"></div>
+    </section>
+
+    <section aria-labelledby="products-title">
+      <h2 class="visually-hidden" id="products-title">Mahsulotlar</h2>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Asosiy menyu"></nav>
+
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/products.js"></script>
+</body>
+</html>
