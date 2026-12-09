@@ -1,5 +1,36 @@
 <!DOCTYPE html>
 <html lang="uz">
-<head><meta charset="UTF-8"><title>Onlayn do'kon</title></head>
-<body><h1>Onlayn do'kon</h1></body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahsulotlar katalogi — Online Shop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">OnlineShop</a>
+    <div class="nav-links">
+      <a href="index.html">Mahsulotlar</a>
+      <a href="cart.html">Savatcha <span class="badge" id="cart-count">0</span></a>
+      <a href="orders.html">Buyurtmalar</a>
+      <a href="admin.html" id="admin-link" style="display: none;">Admin</a>
+      <span id="user-greeting" style="color: #38bdf8; font-weight: 600;"></span>
+      <a href="login.html" id="login-link">Kirish</a>
+      <button type="button" id="logout-btn" style="display: none;">Chiqish</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="filter-bar">
+      <input type="text" id="search-input" placeholder="Mahsulot nomi bo'yicha qidirish..." />
+      <select id="category-select">
+        <option value="all">Barcha kategoriyalar</option>
+      </select>
+    </div>
+
+    <div id="products-container" class="products-grid"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
 </html>

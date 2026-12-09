@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ro'yxatdan o'tish — Onlayn do'kon</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="profile">
+  <noscript>
+    <p class="noscript">Sayt ishlashi uchun brauzerda JavaScript yoqilgan bo'lishi kerak.</p>
+  </noscript>
+  <header class="header" id="app-header"></header>
+
+  <main class="main container" id="main">
+    <section class="auth card" aria-labelledby="register-title">
+      <h1 class="page-title" id="register-title">Ro'yxatdan o'tish</h1>
+      <p class="auth__subtitle">Hisob oching va buyurtmalaringizni kuzating.</p>
+
+      <form class="form" id="register-form" novalidate>
+        <p class="form__alert" role="alert" hidden></p>
+
+        <div class="form__field">
+          <label class="form__label" for="register-name">Ism</label>
+          <input class="form__input" id="register-name" name="name" type="text"
+                 autocomplete="name" placeholder="Ali Valiyev" required
+                 aria-describedby="register-name-error">
+          <p class="form__error" id="register-name-error"></p>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="register-email">Email</label>
+          <input class="form__input" id="register-email" name="email" type="email"
+                 autocomplete="email" placeholder="ali@mail.uz" required
+                 aria-describedby="register-email-error">
+          <p class="form__error" id="register-email-error"></p>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="register-password">Parol</label>
+          <input class="form__input" id="register-password" name="password" type="password"
+                 autocomplete="new-password" required
+                 aria-describedby="register-password-hint register-password-error">
+          <p class="form__hint" id="register-password-hint">Kamida 6 ta belgi</p>
+          <p class="form__error" id="register-password-error"></p>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" for="register-password_confirm">Parolni takrorlang</label>
+          <input class="form__input" id="register-password_confirm" name="password_confirm" type="password"
+                 autocomplete="new-password" required
+                 aria-describedby="register-password_confirm-error">
+          <p class="form__error" id="register-password_confirm-error"></p>
+        </div>
+
+        <button class="button button--block" type="submit">Ro'yxatdan o'tish</button>
+      </form>
+
+      <p class="auth__footer">
+        Hisobingiz bormi? <a href="login.html">Kirish</a>
+      </p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Asosiy menyu"></nav>
+
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
