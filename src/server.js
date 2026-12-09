@@ -2,9 +2,6 @@ require('dotenv').config();          // .env dagi qiymatlarni process.env ga yuk
 const express = require('express');  // Express kutubxonasini ulaydi
 const path = require('path');        // papka yo'llarini to'g'ri birlashtirish uchun
 const cartRoutes = require('./routes/cartRoutes'); // savatcha (Cart) API yo'llari
-require('dotenv').config();
-const express = require('express');
-const path = require('path');
 
 const categoryRoutes = require('./routes/categoryRoutes');
 const productRoutes = require('./routes/productRoutes');
