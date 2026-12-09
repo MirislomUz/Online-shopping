@@ -4,10 +4,13 @@
   "description": "SE201 Web Technologies jamoaviy loyihasi: onlayn do'kon",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "seed": "node src/db/seed.js"
   },
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
     "dotenv": "^16.4.7",
     "express": "^4.21.2"
   }
