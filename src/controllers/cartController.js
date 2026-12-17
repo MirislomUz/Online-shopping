@@ -1,10 +1,4 @@
-// Vaqtinchalik test mahsulotlar (ombordagi stock tekshiruvi uchun)
-const products = [
-  { id: 1, name: 'Simsiz quloqchin', price: 450000, stock: 15 },
-  { id: 2, name: 'Mexanik klaviatura', price: 620000, stock: 10 },
-  { id: 3, name: 'Paxta futbolka', price: 120000, stock: 30 },
-  { id: 4, name: 'Clean Code (Robert Martin)', price: 180000, stock: 12 }
-];
+const { products } = require('./productController');
 
 // Foydalanuvchilar savatchasi (in-memory)
 let cartItems = [];

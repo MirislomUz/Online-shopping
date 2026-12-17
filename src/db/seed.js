@@ -1,10 +1,7 @@
 const bcrypt = require('bcryptjs');
 const db = require('./index');
 
-// db.transaction — barcha ma'lumotlarni bitta yaxlit operatsiyada yozadi;
-// agar o'rtada bitta xato chiqsa, hammasini orqaga qaytaradi (ROLLBACK)
 const seedDatabase = db.transaction(() => {
-  // Avval eski test ma'lumotlarni tozalaymiz (qayta ishga tushirganda dublikat bo'lmasligi uchun)
   db.exec(`
     DELETE FROM order_items;
     DELETE FROM orders;
@@ -25,22 +22,32 @@ const seedDatabase = db.transaction(() => {
   insertUser.run('Admin User', 'admin@shop.uz', adminHash, 'admin');
   insertUser.run('Ali Valiyev', 'customer@shop.uz', customerHash, 'customer');
 
-  // 2. Test kategoriyalar
+  // 2. Test kategoriyalar (frontend/img ga mos)
   const insertCategory = db.prepare('INSERT INTO categories (name) VALUES (?)');
-  const cat1 = insertCategory.run('Elektronika').lastInsertRowid;
-  const cat2 = insertCategory.run('Kiyim-kechak').lastInsertRowid;
-  const cat3 = insertCategory.run('Kitoblar').lastInsertRowid;
+  const cat1 = insertCategory.run('Mevalar').lastInsertRowid;
+  const cat2 = insertCategory.run('Sabzavotlar').lastInsertRowid;
+  const cat3 = insertCategory.run("Go'sht va kalbasalar").lastInsertRowid;
+  const cat4 = insertCategory.run('Ichimliklar').lastInsertRowid;
+  const cat5 = insertCategory.run('Shirinliklar').lastInsertRowid;
 
   // 3. Test mahsulotlar
   const insertProduct = db.prepare(
     'INSERT INTO products (category_id, name, description, price, stock, is_active) VALUES (?, ?, ?, ?, ?, ?)'
   );
 
-  insertProduct.run(cat1, 'Simsiz quloqchin', 'Shovqinni kamaytiruvchi Bluetooth 5.3 quloqchin', 450000, 15, 1);
-  insertProduct.run(cat1, 'Mexanik klaviatura', 'RGB yoritgichli ixcham dasturchilar klaviaturasi', 620000, 10, 1);
-  insertProduct.run(cat2, 'Paxta futbolka', '100% tabiiy paxtadan tikilgan qora futbolka', 120000, 30, 1);
-  insertProduct.run(cat3, 'Clean Code (Robert Martin)', 'Toza va tushunarli kod yozish san’ati', 180000, 12, 1);
+  insertProduct.run(cat1, 'Olma', 'Yangi va shirin qizil olma (1 kg)', 18000, 40, 1);
+  insertProduct.run(cat1, 'Banan', 'Sifatli import banan (1 kg)', 24000, 35, 1);
+  insertProduct.run(cat1, 'Apelsin', 'Vitaminlarga boy suvli apelsin (1 kg)', 26000, 25, 1);
+  insertProduct.run(cat1, 'Uzum', 'Shirali qora uzum (1 kg)', 22000, 20, 1);
+  insertProduct.run(cat2, 'Pomidor', 'Mahalliy issiqxona pomidori (1 kg)', 15000, 50, 1);
+  insertProduct.run(cat2, 'Bodring', 'Tarsillama yangi bodring (1 kg)', 14000, 45, 1);
+  insertProduct.run(cat3, "Mol go'shti", "Suyaksiz yangi mol go'shti (1 kg)", 95000, 15, 1);
+  insertProduct.run(cat3, "Tovuq go'shti", "Muzlatilmagan yangi tovuq go'shti (1 kg)", 38000, 25, 1);
+  insertProduct.run(cat3, 'Kalbasa', "Dudlangan sifatli mol go'shti kalbasasi", 65000, 18, 1);
+  insertProduct.run(cat4, 'Coca-Cola', 'Gazlangan ichimlik (1.5 L)', 14000, 60, 1);
+  insertProduct.run(cat4, 'Suv', 'Gazsiz ichimlik suvi (1.5 L)', 5000, 100, 1);
+  insertProduct.run(cat5, 'Shokolad', 'Sutli plitka shokolad (100 g)', 16000, 40, 1);
 });
 
 seedDatabase();
-console.log("Baza test ma'lumotlari bilan to'ldirildi.");
+console.log("Baza oziq-ovqat test ma'lumotlari bilan to'ldirildi.");

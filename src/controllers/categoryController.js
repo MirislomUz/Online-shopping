@@ -1,16 +1,16 @@
-// Vaqtinchalik ma'lumotlar (Issue #2 DB ulanganda bazadan olinadi)
 let categories = [
-  { id: 1, name: 'Elektronika', description: 'Telefonlar, noutbuklar va gadjetlar' },
-  { id: 2, name: 'Kiyim-kechak', description: 'Erkaklar va ayollar kiyimlari' }
+  { id: 1, name: 'Mevalar', description: 'Yangi va shirin mavsumiy mevalar' },
+  { id: 2, name: 'Sabzavotlar', description: 'Mahalliy va yangi sabzavotlar' },
+  { id: 3, name: "Go'sht va kalbasalar", description: "Sifatli go'sht mahsulotlari va kalbasalar" },
+  { id: 4, name: 'Ichimliklar', description: 'Gazlangan va gazsiz ichimliklar' },
+  { id: 5, name: 'Shirinliklar', description: 'Shokolad va qandolat mahsulotlari' }
 ];
-let nextId = 3;
+let nextId = 6;
 
-// 1. Barcha kategoriyalarni olish (GET /api/categories)
 const getAllCategories = (req, res) => {
   res.status(200).json(categories);
 };
 
-// 2. Bitta kategoriyani ID bo'yicha olish (GET /api/categories/:id)
 const getCategoryById = (req, res) => {
   const id = parseInt(req.params.id);
   const category = categories.find(c => c.id === id);
@@ -22,7 +22,6 @@ const getCategoryById = (req, res) => {
   res.status(200).json(category);
 };
 
-// 3. Yangi kategoriya qo'shish (POST /api/categories)
 const createCategory = (req, res) => {
   const { name, description } = req.body;
 
@@ -40,7 +39,6 @@ const createCategory = (req, res) => {
   res.status(201).json(newCategory);
 };
 
-// 4. Kategoriyani yangilash (PUT /api/categories/:id)
 const updateCategory = (req, res) => {
   const id = parseInt(req.params.id);
   const category = categories.find(c => c.id === id);
@@ -52,7 +50,7 @@ const updateCategory = (req, res) => {
   const { name, description } = req.body;
   if (name !== undefined) {
     if (name.trim() === '') {
-      return res.status(400).json({ message: 'Kategoriya nomi bo\'sh bo\'lishi mumkin emas' });
+      return res.status(400).json({ message: "Kategoriya nomi bo'sh bo'lishi mumkin emas" });
     }
     category.name = name.trim();
   }
@@ -63,7 +61,6 @@ const updateCategory = (req, res) => {
   res.status(200).json(category);
 };
 
-// 5. Kategoriyani o'chirish (DELETE /api/categories/:id)
 const deleteCategory = (req, res) => {
   const id = parseInt(req.params.id);
   const index = categories.findIndex(c => c.id === id);
@@ -73,7 +70,7 @@ const deleteCategory = (req, res) => {
   }
 
   const deleted = categories.splice(index, 1)[0];
-  res.status(200).json({ message: 'Kategoriya o\'chirildi', category: deleted });
+  res.status(200).json({ message: "Kategoriya o'chirildi", category: deleted });
 };
 
 module.exports = {
